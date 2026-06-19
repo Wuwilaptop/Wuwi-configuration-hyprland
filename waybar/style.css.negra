@@ -1,0 +1,83 @@
+* {
+    font-family: "JetBrainsMono Nerd Font", "Noto Color Emoji", sans-serif;
+    font-size: 13px;
+    color: #ffffff;
+}
+
+/* AQUÍ HACEMOS LA BARRA NEGRA DELGADITA COMPLETA */
+window#waybar {
+    background-color: rgba(15, 15, 15, 0.85); /* Negro oscuro con transparencia */
+    border: none; /* Sin bordes para que se pegue limpia */
+    border-radius: 0; /* <--- ESTO quita el redondeado y la estira por completo */
+    transition-property: background-color;
+    transition-duration: .5s;
+}
+
+window#waybar.hidden {
+    opacity: 0.2;
+}
+
+/* ELIMINAMOS LOS FONDOS GRISES INDIVIDUALES */
+/* Esto hace que tus iconos e información floten directo sobre la barra negra */
+#workspaces,
+#clock,
+#battery,
+#network,
+#pulseaudio,
+#tray {
+    background-color: transparent;
+    border-radius: 0;
+    padding: 0 12px;
+}
+
+/* CONFIGURACIÓN MINIMALISTA DEL 1 AL 6 */
+#workspaces button {
+    padding: 0 8px;
+    color: rgba(255, 255, 255, 0.4); /* Números de escritorios inactivos un poco opacos */
+    border: none;
+    border-radius: 6px;
+}
+
+#workspaces button:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* El escritorio donde estás parado se resalta con una línea blanca abajo */
+#workspaces button.focused, #workspaces button.active {
+    color: #ffffff; /* Número activo brillante */
+    background-color: transparent;
+    border-bottom: 2px solid #ffffff; /* Línea blanca minimalista debajo */
+    border-radius: 0;
+}
+
+#window,
+#workspaces {
+    margin: 0 4px;
+}
+
+/* AJUSTES PARA LA ALINEACIÓN */
+.modules-left > widget:first-child > #workspaces {
+    margin-left: 0;
+}
+
+.modules-right > widget:last-child > #workspaces {
+    margin-right: 0;
+}
+
+/* ANIMACIÓN PARA CUANDO TE QUEDES SIN BATERÍA */
+@keyframes blink {
+    to {
+        background-color: #ffffff;
+        color: #000000;
+    }
+}
+
+#battery.critical:not(.charging) {
+    background-color: #f53c3c;
+    color: #ffffff;
+    animation-name: blink;
+    animation-duration: 0.5s;
+    animation-timing-function: steps(12);
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
