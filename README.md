@@ -1,0 +1,1 @@
+# Wuwi-configuration-hyprland
