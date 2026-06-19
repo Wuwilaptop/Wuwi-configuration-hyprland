@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🖥️ Dotfiles — Hyprland on Arch Linux
 
 Mi configuración personal de escritorio Wayland basada en Hyprland.
@@ -67,3 +68,6 @@ dotfiles/
 - Los keybinds están en `hypr/hyprland.conf`
 - Los colores y temas están basados en [agrega tu tema aquí]
 - Para capturas de pantalla: `Super + Shift + S` (área) / `Super + Print` (pantalla completa)
+=======
+# Wuwi-configuration-hyprland
+>>>>>>> eeff38159e355f8bb131524f1af5c9c9142c7711
